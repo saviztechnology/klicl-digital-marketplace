@@ -1,36 +1,326 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KLICL Digital Marketplace
+
+<p align="center">
+  **A Digital Commerce & Procurement Platform**
+  
+  Connecting KLICL, customers, suppliers and organizations through one digital marketplace.
+</p>
+
+<p align="center">
+  <a href="https://klicl-digital-marketplace.vercel.app">Live Application</a> ·
+  <a href="https://github.com/saviztechnology/klicl-digital-marketplace">GitHub Repository</a>
+</p>
+
+---
+
+## Overview
+
+**KLICL Digital Marketplace** is a web-based commerce and procurement platform developed for Kilimanjaro International Leather Industries Co. Ltd (KLICL).
+
+The platform provides a centralized digital channel for showcasing products, managing customer inquiries, receiving quotation requests, handling tender-related interactions and supporting bulk-order requirements.
+
+It is designed to improve product visibility, simplify business communication, strengthen procurement engagement and make KLICL products more accessible to customers and organizations.
+
+The system provides dedicated access experiences for internal staff, suppliers and organizational customers.
+
+## Key Features
+
+### Digital Marketplace
+- Public product catalogue and product information.
+- Product images and cloud-based image storage.
+- Product discovery through the marketplace interface.
+- Product and business inquiry channels.
+
+### Customer & Organization Portal
+- Organization registration and authentication.
+- Organization profile management.
+- Organization-specific access to marketplace services.
+- Support for bulk purchase requirements and quotation inquiries.
+
+### Procurement & Supplier Engagement
+- Supplier registration and supplier profiles.
+- Procurement-related workflows.
+- Tender and quotation engagement.
+- Communication between business stakeholders.
+
+### Internal Management
+- Role-based staff access.
+- Dedicated management interfaces.
+- Sales and procurement operational workflows.
+- Shop management and staff access structure.
+
+### Platform Infrastructure
+- PostgreSQL relational database.
+- Prisma ORM and database schema management.
+- Vercel Blob cloud storage for product images.
+- Secure password hashing.
+- Responsive Next.js web application.
+- Cloud deployment through Vercel.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Frontend | React 19 |
+| Language | TypeScript, JavaScript |
+| Styling | Tailwind CSS 4 |
+| Database | PostgreSQL |
+| Database ORM | Prisma 7 |
+| Database Hosting | Neon |
+| File Storage | Vercel Blob |
+| Authentication | Custom session-based authentication |
+| Password Hashing | bcryptjs |
+| Email | Nodemailer |
+| PDF Generation | pdf-lib |
+| QR Code | qrcode.react |
+| QR Scanning | html5-qrcode, jsQR |
+| Hosting & Deployment | Vercel |
+| Version Control | Git & GitHub |
+
+## System Roles
+
+The application supports role-based access for different operational responsibilities.
+
+| Role | Responsibility |
+|---|---|
+| ADMIN | Platform administration and management |
+| HEAD_OF_SALES | Sales oversight and inquiry management |
+| PROCUREMENT | Procurement operations |
+| SHOP_MANAGER | Shop-level management |
+| SHOP_STAFF | Shop operational activities |
+| SUPPLIER | Supplier access and engagement |
+| ORGANIZATION | Organization registration and marketplace engagement |
+
+Access permissions are managed according to the user's assigned role.
+
+## System Architecture
+
+The platform uses a modern web application architecture.
+
+```text
+                  USERS
+                    |
+                    v
+             NEXT.JS APPLICATION
+                    |
+          +---------+----------+
+          |         |          |
+          v         v          v
+      AUTH/API   MARKETPLACE  PORTALS
+          |         |          |
+          +---------+----------+
+                    |
+             APPLICATION DATA
+                    |
+          +---------+----------+
+          |                    |
+          v                    v
+     NEON POSTGRESQL       VERCEL BLOB
+      DATABASE             IMAGE STORAGE
+          |
+          v
+      PRISMA ORM
+```
+
+### Infrastructure
+
+- **Application hosting:** Vercel.
+- **Database hosting:** Neon PostgreSQL.
+- **Image storage:** Vercel Blob.
+- **Source code:** GitHub.
+- **Deployment:** GitHub-connected Vercel deployment workflow.
+
+## Project Structure
+
+```text
+klicl-digital-marketplace/
+│
+├── app/                    # Next.js application routes and pages
+│   ├── api/                # Backend API endpoints
+│   ├── admin/              # Administration interfaces
+│   ├── organizations/      # Organization portal
+│   ├── procurement/        # Procurement interfaces
+│   ├── sales/              # Sales interfaces
+│   └── ...
+│
+├── prisma/
+│   ├── schema.prisma       # Database schema
+│   └── migrations/         # Database migrations
+│
+├── src/
+│   └── lib/                # Shared application libraries
+│
+├── public/
+│   └── images/             # Static public assets
+│
+├── .env.example            # Environment variable template
+├── prisma.config.ts        # Prisma configuration
+├── next.config.ts          # Next.js configuration
+├── package.json
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Install the following tools before running the project locally:
+
+- Node.js
+- npm
+- PostgreSQL database or Neon PostgreSQL account
+- Git
+- A Vercel account for cloud deployment and Blob Storage
+
+### 1. Clone the Repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/saviztechnology/klicl-digital-marketplace.git
+
+cd klicl-digital-marketplace
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Configure Environment Variables
 
-## Learn More
+Create a local `.env` file using `.env.example` as a reference.
 
-To learn more about Next.js, take a look at the following resources:
+Required configuration:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+DATABASE_URL="YOUR_DATABASE_CONNECTION_STRING"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+DIRECT_URL="YOUR_DIRECT_DATABASE_CONNECTION_STRING"
 
-## Deploy on Vercel
+SHADOW_DATABASE_URL="YOUR_SHADOW_DATABASE_CONNECTION_STRING"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+SEED_ADMIN_PASSWORD="YOUR_INITIAL_ADMIN_PASSWORD"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+BLOB_READ_WRITE_TOKEN="YOUR_VERCEL_BLOB_TOKEN"
+```
+
+**Security Notice:** Never commit `.env` files, database credentials, passwords or access tokens to GitHub.
+
+### 4. Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### 5. Database Setup
+
+For an existing database with committed migrations, apply migrations using:
+
+```bash
+npx prisma migrate deploy
+```
+
+For local development, configure a separate development database and shadow database before creating new migrations.
+
+**Important:** Do not run development migrations or database reset commands against the production database.
+
+### 6. Run the Development Server
+
+```bash
+npx next dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+The project's configured `npm run dev` script may also be used where its local HTTPS certificate files are available.
+
+## Production Deployment
+
+The application is deployed using Vercel.
+
+### Deployment Workflow
+
+1. Push application changes to GitHub.
+2. Connect the repository to Vercel.
+3. Configure production environment variables.
+4. Connect Neon PostgreSQL.
+5. Connect the Vercel Blob Store.
+6. Deploy the application.
+7. Verify the deployment and application functionality.
+
+### Production Services
+
+| Service | Provider |
+|---|---|
+| Application Hosting | Vercel |
+| Source Code | GitHub |
+| PostgreSQL Database | Neon |
+| Image Storage | Vercel Blob |
+
+**Live Application:** https://klicl-digital-marketplace.vercel.app
+
+## Security Considerations
+
+Security is an important part of the platform architecture.
+
+- Passwords are hashed using bcryptjs.
+- Authentication uses HTTP-only session cookies.
+- Role-based authorization controls access to protected resources.
+- Server-side validation is used for application inputs.
+- Product image uploads enforce file type and size restrictions.
+- Production credentials are stored as environment variables.
+- Sensitive configuration files are excluded from version control.
+
+Security controls should be reviewed and tested continuously as the application evolves.
+
+## Development Roadmap
+
+Future development and improvement areas include:
+
+- Expanded marketplace analytics and reporting.
+- Enhanced procurement and tender workflows.
+- Additional organization and supplier self-service capabilities.
+- Improved notification and communication workflows.
+- Further automation of business operations.
+- Performance, security and accessibility improvements.
+
+## Contributing
+
+This repository is maintained for the KLICL Digital Marketplace project.
+
+All code changes should follow a controlled development workflow:
+
+1. Create a feature branch.
+2. Implement and test the changes locally.
+3. Review database and security implications.
+4. Submit changes for review.
+5. Merge approved changes into the main branch.
+
+## Project Information
+
+| Item | Details |
+|---|---|
+| Project | KLICL Digital Marketplace |
+| Organization | Kilimanjaro International Leather Industries Co. Ltd |
+| Repository Owner | SAVIZ TECHNOLOGY |
+| Repository | saviztechnology/klicl-digital-marketplace |
+| Production Platform | Vercel |
+| Database | Neon PostgreSQL |
+| Status | Deployed |
+
+---
+
+<p align="center">
+  **KLICL Digital Marketplace**
+  
+  *Connecting Products, Organizations and Opportunities.*
+  
+  **KILIMANJARO INTERNATIONAL LEATHER INDUSTRIES CO. LTD**
+  
+  *Ngozi Zetu, Bidhaa Zetu.*
+</p>
