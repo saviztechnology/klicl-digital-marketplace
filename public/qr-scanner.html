@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+
+  <title>KLICL QR Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      background: #f5f1eb;
+      color: #241812;
+    }
+
+    body {
+      padding: 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #241812;
+    }
+
+    .header p {
+      margin: 0;
+      color: #6f6259;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e7ded5;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(36, 24, 18, 0.06);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #241812;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #111;
+    }
+
+    #reader video {
+      width: 100% !important;
+      height: auto !important;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .scanner-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: #8a5a35;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #704526;
+    }
+
+    .btn-secondary {
+      background: #eee7df;
+      color: #241812;
+    }
+
+    .btn-danger {
+      background: #9b2c2c;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: #237a3b;
+      color: #fff;
+    }
+
+    .manual-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e8ded4;
+    }
+
+    .manual-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .manual-help {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #76695f;
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-row input {
+      flex: 1;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #d8ccc1;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      color: #241812;
+    }
+
+    input:focus {
+      border-color: #8a5a35;
+      box-shadow: 0 0 0 3px rgba(138, 90, 53, 0.12);
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f4eee8;
+      color: #5f5148;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.success {
+      background: #eaf7ed;
+      color: #1f6b31;
+      border: 1px solid #cce8d2;
+    }
+
+    .status.error {
+      background: #fff0f0;
+      color: #9b2c2c;
+      border: 1px solid #f0caca;
+    }
+
+    .status.warning {
+      background: #fff8e8;
+      color: #815f12;
+      border: 1px solid #f1dfaa;
+    }
+
+    #resultCard {
+      display: none;
+    }
+
+    .verification-banner {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .verification-banner.success {
+      background: #eaf7ed;
+      border: 1px solid #cce8d2;
+      color: #1f6b31;
+    }
+
+    .verification-banner.warning {
+      background: #fff8e8;
+      border: 1px solid #f1dfaa;
+      color: #815f12;
+    }
+
+    .verification-banner.error {
+      background: #fff0f0;
+      border: 1px solid #f0caca;
+      color: #9b2c2c;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail {
+      border: 1px solid #eee5dd;
+      border-radius: 12px;
+      padding: 13px;
+      background: #fcfaf8;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8a7a6e;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #241812;
+      word-break: break-word;
+    }
+
+    .items-section {
+      margin-top: 20px;
+    }
+
+    .items-title {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item {
+      border: 1px solid #eee5dd;
+      border-radius: 12px;
+      padding: 13px;
+      background: #fff;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .item-meta {
+      margin-top: 5px;
+      color: #76695f;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .total-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #241812;
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .total-label {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .total-value {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .handover-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #fff8e8;
+      border: 1px solid #f1dfaa;
+    }
+
+    .handover-box h3 {
+      margin: 0 0 7px;
+      font-size: 18px;
+    }
+
+    .handover-box p {
+      margin: 0 0 15px;
+      color: #715b29;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .completed-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #eaf7ed;
+      border: 1px solid #cce8d2;
+    }
+
+    .completed-box h3 {
+      margin: 0 0 7px;
+      color: #1f6b31;
+    }
+
+    .completed-box p {
+      margin: 0;
+      color: #32653d;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e8ded4;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 15px;
+        border-radius: 14px;
+      }
+
+      .header h1 {
+        font-size: 23px;
+      }
+
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .input-row {
+        flex-direction: column;
+      }
+
+      .input-row button {
+        width: 100%;
+      }
+
+      .total-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .total-value {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <div class="header">
+      <h1>KLICL QR Verification</h1>
+      <p>
+        Scan customer QR code or enter the Receipt ID / verification link manually.
+      </p>
+    </div>
+
+    <!-- SCANNER -->
+    <section class="card">
+      <h2 class="card-title">📷 Scan QR Code</h2>
+
+      <div id="reader"></div>
+
+      <div class="scanner-controls">
+        <button
+          id="startCameraBtn"
+          class="btn-primary"
+          type="button"
+          onclick="startCamera()"
+        >
+          Start Camera
+        </button>
+
+        <button
+          id="stopCameraBtn"
+          class="btn-secondary"
+          type="button"
+          onclick="stopCamera()"
+          disabled
+        >
+          Stop Camera
+        </button>
+      </div>
+
+      <div id="scannerStatus" class="status"></div>
+
+      <!-- MANUAL VERIFICATION -->
+      <div class="manual-section">
+        <h3 class="manual-title">🧾 Verify Manually</h3>
+
+        <p class="manual-help">
+          Kama QR camera haifanyi kazi, unaweza ku-paste verification link
+          au Receipt ID hapa chini.
+        </p>
+
+        <div class="input-row">
+          <input
+            id="manualReceiptInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Mfano: KLICL-REC-96025110-7380 au https://.../verify/KLICL-REC-..."
+          />
+
+          <button
+            id="manualVerifyBtn"
+            class="btn-primary"
+            type="button"
+            onclick="verifyManualInput()"
+          >
+            Verify
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultCard" class="card">
+
+      <h2 class="card-title">Verification Result</h2>
+
+      <div id="verificationBanner"></div>
+
+      <div class="order-grid">
+
+        <div class="detail">
+          <div class="detail-label">Order Number</div>
+          <div id="orderNumber" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Receipt ID</div>
+          <div id="receiptId" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Customer</div>
+          <div id="customerName" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Phone</div>
+          <div id="customerPhone" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Shop</div>
+          <div id="shopName" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Payment</div>
+          <div id="paymentStatus" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Fulfillment</div>
+          <div id="fulfillmentType" class="detail-value">-</div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-label">Order Status</div>
+          <div id="orderStatus" class="detail-value">-</div>
+        </div>
+
+      </div>
+
+      <div class="items-section">
+        <h3 class="items-title">📦 Order Items</h3>
+
+        <div id="items" class="items"></div>
+
+        <div class="total-box">
+          <div>
+            <div class="total-label">Order Total</div>
+          </div>
+
+          <div id="total" class="total-value">
+            TSh 0
+          </div>
+        </div>
+      </div>
+
+      <!-- HANDOVER -->
+      <div id="handoverBox" class="handover-box hidden">
+        <h3>🤝 Confirm Handover</h3>
+
+        <p>
+          Verification imefanikiwa. Order bado iko
+          <strong>READY_FOR_PICKUP</strong>.
+          Baada ya kumpa customer bidhaa, bonyeza
+          <strong>CONFIRM HANDOVER</strong> ili order iwe COMPLETED.
+        </p>
+
+        <button
+          id="handoverBtn"
+          class="btn-success"
+          type="button"
+          onclick="confirmHandover()"
+        >
+          CONFIRM HANDOVER
+        </button>
+      </div>
+
+      <!-- COMPLETED -->
+      <div id="completedBox" class="completed-box hidden">
+        <h3>✅ Order Completed</h3>
+
+        <p>
+          Handover tayari imethibitishwa. Order hii imekamilika.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="scanAnotherOrder()"
+        >
+          Scan Another Order
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    let html5QrCode = null;
+    let scannerRunning = false;
+    let currentReceiptId = null;
+    let currentOrder = null;
+
+    const readerId = "reader";
+
+    function setStatus(message, type = "") {
+      const el = document.getElementById("scannerStatus");
+
+      if (!message) {
+        el.textContent = "";
+        el.className = "status";
+        return;
+      }
+
+      el.textContent = message;
+      el.className = "status show " + type;
+    }
+
+    function formatMoney(value) {
+      const number = Number(value || 0);
+
+      return new Intl.NumberFormat("en-TZ", {
+        maximumFractionDigits: 0,
+      }).format(number);
+    }
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) {
+        return "";
+      }
+
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /*
+     * Extract Receipt ID from:
+     *
+     * 1. https://domain.com/verify/KLICL-REC-xxxx
+     * 2. https://domain.com/verify/KLICL-REC-xxxx?...
+     * 3. https://domain.com/verify?receiptId=KLICL-REC-xxxx
+     * 4. https://domain.com/verify?receipt=KLICL-REC-xxxx
+     * 5. Raw Receipt ID
+     */
+    function extractReceiptId(decodedText) {
+      if (!decodedText) {
+        return null;
+      }
+
+      const value = String(decodedText).trim();
+
+      if (!value) {
+        return null;
+      }
+
+      // Direct receipt ID
+      if (
+        /^KLICL-REC-[A-Z0-9-]+$/i.test(value)
+      ) {
+        return value;
+      }
+
+      // Try URL
+      try {
+        const url = new URL(value);
+
+        const pathParts = url.pathname
+          .split("/")
+          .filter(Boolean);
+
+        const verifyIndex = pathParts.findIndex(
+          (part) => part.toLowerCase() === "verify"
+        );
+
+        if (
+          verifyIndex !== -1 &&
+          pathParts[verifyIndex + 1]
+        ) {
+          return decodeURIComponent(
+            pathParts[verifyIndex + 1]
+          );
+        }
+
+        const queryReceiptId =
+          url.searchParams.get("receiptId");
+
+        if (queryReceiptId) {
+          return queryReceiptId.trim();
+        }
+
+        const queryReceipt =
+          url.searchParams.get("receipt");
+
+        if (queryReceipt) {
+          return queryReceipt.trim();
+        }
+      } catch (error) {
+        // Not a URL. Continue below.
+      }
+
+      // Try finding receipt ID inside arbitrary text
+      const match = value.match(
+        /KLICL-REC-[A-Z0-9-]+/i
+      );
+
+      if (match) {
+        return match[0];
+      }
+
+      return null;
+    }
+
+    async function verifyQRCode(decodedText) {
+      const receiptId = extractReceiptId(decodedText);
+
+      if (!receiptId) {
+        setStatus(
+          "QR haikuwa na Receipt ID inayotambulika.",
+          "error"
+        );
+        return;
+      }
+
+      await verifyReceiptId(receiptId);
+    }
+
+    async function verifyManualInput() {
+      const input =
+        document.getElementById("manualReceiptInput");
+
+      const value = input.value.trim();
+
+      if (!value) {
+        setStatus(
+          "Weka Receipt ID au verification link kwanza.",
+          "error"
+        );
+        input.focus();
+        return;
+      }
+
+      const receiptId = extractReceiptId(value);
+
+      if (!receiptId) {
+        setStatus(
+          "Receipt ID haijatambulika. Hakikisha umeweka Receipt ID sahihi au verification link.",
+          "error"
+        );
+        return;
+      }
+
+      await verifyReceiptId(receiptId);
+    }
+
+    async function verifyReceiptId(receiptId) {
+      currentReceiptId = receiptId;
+
+      setStatus(
+        "Inafanya verification ya order...",
+        ""
+      );
+
+      const verifyButton =
+        document.getElementById("manualVerifyBtn");
+
+      verifyButton.disabled = true;
+
+      try {
+        const response = await fetch(
+          "/api/orders/verify",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            credentials: "include",
+            cache: "no-store",
+            body: JSON.stringify({
+              receiptId,
+            }),
+          }
+        );
+
+        let data = null;
+
+        try {
+          data = await response.json();
+        } catch (error) {
+          data = null;
+        }
+
+        if (!response.ok || !data?.success) {
+          throw new Error(
+            data?.message ||
+            "Verification imeshindikana."
+          );
+        }
+
+        currentOrder = data.order;
+
+        renderOrder(data.order);
+
+        setStatus(
+          "QR verification successful.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error(
+          "Verification error:",
+          error
+        );
+
+        setStatus(
+          error?.message ||
+          "Verification imeshindikana.",
+          "error"
+        );
+
+      } finally {
+        verifyButton.disabled = false;
+      }
+    }
+
+    function renderOrder(order) {
+      const resultCard =
+        document.getElementById("resultCard");
+
+      resultCard.style.display = "block";
+
+      const status =
+        String(order.status || "").toUpperCase();
+
+      const paymentStatus =
+        String(
+          order.paymentStatus || ""
+        ).toUpperCase();
+
+      document.getElementById(
+        "orderNumber"
+      ).textContent =
+        order.orderNumber || "-";
+
+      document.getElementById(
+        "receiptId"
+      ).textContent =
+        order.receiptId || currentReceiptId || "-";
+
+      document.getElementById(
+        "customerName"
+      ).textContent =
+        order.customerName || "-";
+
+      document.getElementById(
+        "customerPhone"
+      ).textContent =
+        order.customerPhone || "-";
+
+      const shopName =
+        order.shop?.name ||
+        order.shopName ||
+        "-";
+
+      document.getElementById(
+        "shopName"
+      ).textContent = shopName;
+
+      document.getElementById(
+        "paymentStatus"
+      ).textContent =
+        paymentStatus === "PAID"
+          ? "✓ PAID"
+          : paymentStatus || "-";
+
+      document.getElementById(
+        "fulfillmentType"
+      ).textContent =
+        order.fulfillmentType || "-";
+
+      document.getElementById(
+        "orderStatus"
+      ).textContent =
+        status || "-";
+
+      document.getElementById(
+        "total"
+      ).textContent =
+        "TSh " +
+        formatMoney(order.total);
+
+      renderVerificationBanner(
+        order
+      );
+
+      renderItems(order.items || []);
+
+      const handoverBox =
+        document.getElementById(
+          "handoverBox"
+        );
+
+      const completedBox =
+        document.getElementById(
+          "completedBox"
+        );
+
+      handoverBox.classList.add("hidden");
+      completedBox.classList.add("hidden");
+
+      /*
+       * IMPORTANT:
+       *
+       * VERIFY DOES NOT COMPLETE THE ORDER.
+       *
+       * Handover is available only when:
+       *
+       * READY_FOR_PICKUP + PAID + PICKUP
+       */
+      if (
+        status === "READY_FOR_PICKUP" &&
+        paymentStatus === "PAID" &&
+        String(
+          order.fulfillmentType || ""
+        ).toUpperCase() === "PICKUP"
+      ) {
+        handoverBox.classList.remove(
+          "hidden"
+        );
+
+        document.getElementById(
+          "handoverBtn"
+        ).disabled = false;
+      }
+
+      /*
+       * COMPLETED only after handover.
+       */
+      if (status === "COMPLETED") {
+        completedBox.classList.remove(
+          "hidden"
+        );
+      }
+    }
+
+    function renderVerificationBanner(order) {
+      const banner =
+        document.getElementById(
+          "verificationBanner"
+        );
+
+      const status =
+        String(order.status || "").toUpperCase();
+
+      const paymentStatus =
+        String(
+          order.paymentStatus || ""
+        ).toUpperCase();
+
+      if (
+        status === "READY_FOR_PICKUP" &&
+        paymentStatus === "PAID"
+      ) {
+        banner.className =
+          "verification-banner success";
+
+        banner.innerHTML = `
+          ✓ QR verification successful.<br>
+          Order iko READY_FOR_PICKUP na payment imethibitishwa.
+          Unaweza kuendelea na handover baada ya kumpa customer bidhaa.
+        `;
+
+        return;
+      }
+
+      if (status === "COMPLETED") {
+        banner.className =
+          "verification-banner success";
+
+        banner.innerHTML = `
+          ✓ QR verification successful.<br>
+          Order hii tayari imekamilika.
+        `;
+
+        return;
+      }
+
+      if (paymentStatus !== "PAID") {
+        banner.className =
+          "verification-banner warning";
+
+        banner.innerHTML = `
+          ⚠ QR imeverify lakini payment bado haijaonekana kama PAID.
+        `;
+
+        return;
+      }
+
+      banner.className =
+        "verification-banner warning";
+
+      banner.innerHTML = `
+        ✓ QR verification successful.<br>
+        Order status: ${escapeHtml(status || "-")}
+      `;
+    }
+
+    function renderItems(items) {
+      const container =
+        document.getElementById("items");
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="detail">
+            <div class="detail-value">
+              No items found.
+            </div>
+          </div>
+        `;
+
+        return;
+      }
+
+      container.innerHTML = items
+        .map((item) => {
+          const product =
+            item.product || {};
+
+          const name =
+            item.name ||
+            product.name ||
+            "Product";
+
+          const sku =
+            item.sku ||
+            product.sku ||
+            "-";
+
+          const quantity =
+            item.quantity ||
+            item.qty ||
+            0;
+
+          const size =
+            item.size ||
+            "Standard";
+
+          const unitPrice =
+            item.unitPrice ??
+            item.price ??
+            0;
+
+          const lineTotal =
+            item.total ??
+            Number(unitPrice) * Number(quantity);
+
+          return `
+            <div class="item">
+
+              <div class="item-top">
+
+                <div>
+                  <div class="item-name">
+                    ${escapeHtml(name)}
+                  </div>
+
+                  <div class="item-meta">
+                    SKU: ${escapeHtml(sku)}
+                    <br>
+                    Size: ${escapeHtml(size)}
+                    <br>
+                    Quantity: ${escapeHtml(quantity)}
+                  </div>
+                </div>
+
+                <div class="item-price">
+                  TSh ${formatMoney(lineTotal)}
+                </div>
+
+              </div>
+
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function confirmHandover() {
+      if (!currentReceiptId) {
+        setStatus(
+          "Hakuna Receipt ID iliyothibitishwa.",
+          "error"
+        );
+        return;
+      }
+
+      if (!currentOrder) {
+        setStatus(
+          "Hakuna order iliyopakiwa.",
+          "error"
+        );
+        return;
+      }
+
+      const status =
+        String(
+          currentOrder.status || ""
+        ).toUpperCase();
+
+      if (status !== "READY_FOR_PICKUP") {
+        setStatus(
+          "Handover inaruhusiwa tu kwa order iliyo READY_FOR_PICKUP.",
+          "error"
+        );
+        return;
+      }
+
+      const confirmed = window.confirm(
+        "Una uhakika umemkabidhi customer bidhaa za order hii?"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      const button =
+        document.getElementById(
+          "handoverBtn"
+        );
+
+      button.disabled = true;
+      button.textContent =
+        "Confirming...";
+
+      setStatus(
+        "Inathibitisha handover...",
+        ""
+      );
+
+      try {
+        const response = await fetch(
+          "/api/orders/handover",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            credentials: "include",
+            cache: "no-store",
+            body: JSON.stringify({
+              receiptId:
+                currentReceiptId,
+            }),
+          }
+        );
+
+        let data = null;
+
+        try {
+          data = await response.json();
+        } catch (error) {
+          data = null;
+        }
+
+        if (
+          !response.ok ||
+          !data?.success
+        ) {
+          throw new Error(
+            data?.message ||
+            "Handover imeshindikana."
+          );
+        }
+
+        /*
+         * Backend should return the updated
+         * completed order.
+         */
+        if (data.order) {
+          currentOrder = data.order;
+          renderOrder(data.order);
+        } else {
+          currentOrder = {
+            ...currentOrder,
+            status: "COMPLETED",
+          };
+
+          renderOrder(currentOrder);
+        }
+
+        setStatus(
+          "Handover confirmed successfully. Order imekuwa COMPLETED.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error(
+          "Handover error:",
+          error
+        );
+
+        button.disabled = false;
+        button.textContent =
+          "CONFIRM HANDOVER";
+
+        setStatus(
+          error?.message ||
+          "Handover imeshindikana.",
+          "error"
+        );
+      }
+    }
+
+    async function startCamera() {
+      if (scannerRunning) {
+        return;
+      }
+
+      setStatus(
+        "Starting camera...",
+        ""
+      );
+
+      try {
+        if (!html5QrCode) {
+          html5QrCode =
+            new Html5Qrcode(readerId);
+        }
+
+        const config = {
+          fps: 10,
+          qrbox: function(
+            viewfinderWidth,
+            viewfinderHeight
+          ) {
+            const minEdge = Math.min(
+              viewfinderWidth,
+              viewfinderHeight
+            );
+
+            const size =
+              Math.floor(
+                minEdge * 0.72
+              );
+
+            return {
+              width: size,
+              height: size,
+            };
+          },
+          aspectRatio: 1.0,
+          rememberLastUsedCamera: true,
+        };
+
+        await html5QrCode.start(
+          {
+            facingMode: "environment",
+          },
+          config,
+          async (decodedText) => {
+            console.log(
+              "QR decoded:",
+              decodedText
+            );
+
+            setStatus(
+              "QR imepatikana. Inafanya verification...",
+              ""
+            );
+
+            await stopCamera();
+
+            await verifyQRCode(
+              decodedText
+            );
+          },
+          (errorMessage) => {
+            /*
+             * html5-qrcode calls this repeatedly
+             * while looking for QR.
+             *
+             * Do not show every frame error to user.
+             */
+          }
+        );
+
+        scannerRunning = true;
+
+        document.getElementById(
+          "startCameraBtn"
+        ).disabled = true;
+
+        document.getElementById(
+          "stopCameraBtn"
+        ).disabled = false;
+
+        setStatus(
+          "Camera iko tayari. Elekeza camera kwenye QR code ya customer.",
+          ""
+        );
+
+      } catch (error) {
+        console.error(
+          "Camera start error:",
+          error
+        );
+
+        scannerRunning = false;
+
+        setStatus(
+          "Camera haikuweza kuanzishwa. Hakikisha browser imeruhusiwa kutumia camera, au tumia Receipt ID / verification link hapo chini.",
+          "error"
+        );
+      }
+    }
+
+    async function stopCamera() {
+      if (!html5QrCode || !scannerRunning) {
+        return;
+      }
+
+      try {
+        await html5QrCode.stop();
+      } catch (error) {
+        console.warn(
+          "Camera stop warning:",
+          error
+        );
+      }
+
+      scannerRunning = false;
+
+      document.getElementById(
+        "startCameraBtn"
+      ).disabled = false;
+
+      document.getElementById(
+        "stopCameraBtn"
+      ).disabled = true;
+    }
+
+    function scanAnotherOrder() {
+      currentReceiptId = null;
+      currentOrder = null;
+
+      document.getElementById(
+        "resultCard"
+      ).style.display = "none";
+
+      document.getElementById(
+        "manualReceiptInput"
+      ).value = "";
+
+      setStatus(
+        "",
+        ""
+      );
+
+      startCamera();
+    }
+
+    /*
+     * Allow pressing Enter inside manual input.
+     */
+    document
+      .getElementById(
+        "manualReceiptInput"
+      )
+      .addEventListener(
+        "keydown",
+        function(event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            verifyManualInput();
+          }
+        }
+      );
+
+    /*
+     * Camera-first experience.
+     *
+     * If camera permission is denied,
+     * manual verification still remains available.
+     */
+    window.addEventListener(
+      "load",
+      function() {
+        setTimeout(() => {
+          startCamera();
+        }, 400);
+      }
+    );
+
+    /*
+     * Stop camera when leaving page.
+     */
+    window.addEventListener(
+      "beforeunload",
+      function() {
+        if (scannerRunning) {
+          try {
+            html5QrCode.stop();
+          } catch (error) {}
+        }
+      }
+    );
+  </script>
+</body>
+</html>

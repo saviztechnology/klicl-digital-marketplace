@@ -1,0 +1,138 @@
+"use client";
+
+import { useState } from "react";
+
+export default function ProductCard({
+  name,
+  category,
+  image,
+  description,
+  price,
+}) {
+  const [quantity, setQuantity] = useState(1);
+
+  const increase = () => {
+    setQuantity((q) => q + 1);
+  };
+
+  const decrease = () => {
+    setQuantity((q) => (q > 1 ? q - 1 : 1));
+  };
+
+  const addToCart = () => {
+    const product = {
+      id: name.toLowerCase().replace(/\s+/g, "-"),
+      name,
+      category,
+      image,
+      price,
+      quantity,
+    };
+
+    const existingCart = JSON.parse(
+      localStorage.getItem("klicl-cart") || "[]"
+    );
+
+    const existingProduct = existingCart.find(
+      (item) => item.id === product.id
+    );
+
+    let updatedCart;
+
+    if (existingProduct) {
+      updatedCart = existingCart.map((item) =>
+        item.id === product.id
+          ? {
+              ...item,
+              quantity: item.quantity + quantity,
+            }
+          : item
+      );
+    } else {
+      updatedCart = [...existingCart, product];
+    }
+
+    localStorage.setItem("klicl-cart", JSON.stringify(updatedCart));
+
+    alert(`${name} added to cart`);
+  };
+
+  return (
+    <div className="group overflow-hidden rounded-[1.5rem] bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl">
+      
+      {/* IMAGE */}
+      <div className="relative h-[260px] overflow-hidden bg-[#f5f1eb]">
+        <img
+          src={image}
+          alt={name}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="p-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a5a35]">
+          {category}
+        </p>
+
+        <h3 className="mt-2 text-xl font-bold text-[#241812]">
+          {name}
+        </h3>
+
+        <p className="mt-2 text-sm leading-6 text-[#6b5548]">
+          {description}
+        </p>
+
+        {/* PRICE */}
+        {price && (
+          <p className="mt-4 text-lg font-bold text-[#8a5a35]">
+            TZS {Number(price).toLocaleString()}
+          </p>
+        )}
+
+        {/* QUANTITY */}
+        <div className="mt-4 flex items-center justify-between">
+          <span className="text-sm font-medium text-[#241812]">
+            Quantity
+          </span>
+
+          <div className="flex items-center overflow-hidden rounded-lg border border-[#241812]/15">
+            <button
+              onClick={decrease}
+              className="px-3 py-1.5 text-lg text-[#241812] hover:bg-[#f5f1eb]"
+            >
+              −
+            </button>
+
+            <span className="min-w-[35px] text-center text-sm font-semibold">
+              {quantity}
+            </span>
+
+            <button
+              onClick={increase}
+              className="px-3 py-1.5 text-lg text-[#241812] hover:bg-[#f5f1eb]"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        {/* BUTTONS */}
+        <div className="mt-5 flex gap-2">
+          <button
+            onClick={addToCart}
+            className="flex-1 rounded-lg bg-[#241812] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#5b3825]"
+          >
+            Add to Cart
+          </button>
+
+          <button
+            className="rounded-lg border border-[#241812]/20 px-4 py-3 text-sm font-semibold text-[#241812] transition hover:bg-[#f5f1eb]"
+          >
+            View
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
