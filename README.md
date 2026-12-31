@@ -15,28 +15,6 @@
 
 ## Overview
 
-## ≡ƒô╕ Application Screenshots
-
-Explore the KLICL Digital Marketplace through the following application screenshots.
-
-### ≡ƒÅá Marketplace Homepage
-![Marketplace Homepage](docs/screenshots/home%20page.png)
-
-### ≡ƒôª Products Management
-![Products Page](docs/screenshots/products%20page.png)
-
-### ≡ƒ¢Æ Shopping Cart
-![Shopping Cart](docs/screenshots/cart%20page.png)
-
-### ≡ƒæ¿ΓÇì≡ƒÆ╝ Admin Dashboard
-![Admin Dashboard](docs/screenshots/admin%20dashboard.png)
-
-### ≡ƒÅó Organization Portal
-![Organization Portal](docs/screenshots/organization%20portal.png)
-
-### ≡ƒñ¥ Suppliers Portal
-![Suppliers Portal](docs/screenshots/suppliers%20portal.png)
-
 **KLICL Digital Marketplace** is a web-based commerce and procurement platform developed for Kilimanjaro International Leather Industries Co. Ltd (KLICL).
 
 The platform provides a centralized digital channel for showcasing products, managing customer inquiries, receiving quotation requests, handling tender-related interactions and supporting bulk-order requirements.
@@ -155,33 +133,34 @@ The platform uses a modern web application architecture.
 
 ## Project Structure
 
-```text
 klicl-digital-marketplace/
-Γöé
-Γö£ΓöÇΓöÇ app/                    # Next.js application routes and pages
-Γöé   Γö£ΓöÇΓöÇ api/                # Backend API endpoints
-Γöé   Γö£ΓöÇΓöÇ admin/              # Administration interfaces
-Γöé   Γö£ΓöÇΓöÇ organizations/      # Organization portal
-Γöé   Γö£ΓöÇΓöÇ procurement/        # Procurement interfaces
-Γöé   Γö£ΓöÇΓöÇ sales/              # Sales interfaces
-Γöé   ΓööΓöÇΓöÇ ...
-Γöé
-Γö£ΓöÇΓöÇ prisma/
-Γöé   Γö£ΓöÇΓöÇ schema.prisma       # Database schema
-Γöé   ΓööΓöÇΓöÇ migrations/         # Database migrations
-Γöé
-Γö£ΓöÇΓöÇ src/
-Γöé   ΓööΓöÇΓöÇ lib/                # Shared application libraries
-Γöé
-Γö£ΓöÇΓöÇ public/
-Γöé   ΓööΓöÇΓöÇ images/             # Static public assets
-Γöé
-Γö£ΓöÇΓöÇ .env.example            # Environment variable template
-Γö£ΓöÇΓöÇ prisma.config.ts        # Prisma configuration
-Γö£ΓöÇΓöÇ next.config.ts          # Next.js configuration
-Γö£ΓöÇΓöÇ package.json
-ΓööΓöÇΓöÇ README.md
-```
+│
+├── app/                       # Next.js application routes and pages
+│   ├── api/                   # Backend API endpoints
+│   ├── admin/                 # Administration interfaces
+│   ├── organizations/         # Organization portal
+│   ├── procurement/           # Procurement interfaces
+│   ├── sales/                 # Sales interfaces
+│   └── ...
+│
+├── prisma/
+│   ├── schema.prisma          # Database schema
+│   └── migrations/            # Database migrations
+│
+├── src/
+│   └── lib/                   # Shared application libraries
+│
+├── public/
+│   └── images/                # Static public assets
+│
+├── docs/
+│   └── screenshots/           # Application screenshots
+│
+├── .env.example               # Environment variable template
+├── prisma.config.ts           # Prisma configuration
+├── next.config.ts             # Next.js configuration
+├── package.json
+└── README.md
 
 ## Getting Started
 
