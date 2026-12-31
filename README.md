@@ -131,36 +131,39 @@ The platform uses a modern web application architecture.
 - **Source code:** GitHub.
 - **Deployment:** GitHub-connected Vercel deployment workflow.
 
+
 ## Project Structure
 
+```text
 klicl-digital-marketplace/
 │
-├── app/                       # Next.js application routes and pages
-│   ├── api/                   # Backend API endpoints
-│   ├── admin/                 # Administration interfaces
-│   ├── organizations/         # Organization portal
-│   ├── procurement/           # Procurement interfaces
-│   ├── sales/                 # Sales interfaces
+├── app/
+│   ├── api/
+│   ├── admin/
+│   ├── organizations/
+│   ├── procurement/
+│   ├── sales/
 │   └── ...
 │
 ├── prisma/
-│   ├── schema.prisma          # Database schema
-│   └── migrations/            # Database migrations
+│   ├── schema.prisma
+│   └── migrations/
 │
 ├── src/
-│   └── lib/                   # Shared application libraries
+│   └── lib/
 │
 ├── public/
-│   └── images/                # Static public assets
+│   └── images/
 │
 ├── docs/
-│   └── screenshots/           # Application screenshots
+│   └── screenshots/
 │
-├── .env.example               # Environment variable template
-├── prisma.config.ts           # Prisma configuration
-├── next.config.ts             # Next.js configuration
+├── .env.example
+├── prisma.config.ts
+├── next.config.ts
 ├── package.json
 └── README.md
+```
 
 ## Getting Started
 
