@@ -15,6 +15,28 @@
 
 ## Overview
 
+## 📸 Application Screenshots
+
+Explore the KLICL Digital Marketplace through the following application screenshots.
+
+### 🏠 Marketplace Homepage
+![Marketplace Homepage](docs/screenshots/home%20page.png)
+
+### 📦 Products Management
+![Products Page](docs/screenshots/products%20page.png)
+
+### 🛒 Shopping Cart
+![Shopping Cart](docs/screenshots/cart%20page.png)
+
+### 👨‍💼 Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin%20dashboard.png)
+
+### 🏢 Organization Portal
+![Organization Portal](docs/screenshots/organization%20portal.png)
+
+### 🤝 Suppliers Portal
+![Suppliers Portal](docs/screenshots/suppliers%20portal.png)
+
 **KLICL Digital Marketplace** is a web-based commerce and procurement platform developed for Kilimanjaro International Leather Industries Co. Ltd (KLICL).
 
 The platform provides a centralized digital channel for showcasing products, managing customer inquiries, receiving quotation requests, handling tender-related interactions and supporting bulk-order requirements.
