@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://klicl-digital-marketplace.vercel.app">Live Application</a> ·
+  <a href="https://klicl-digital-marketplace.vercel.app">Live Application</a> ┬╖
   <a href="https://github.com/saviztechnology/klicl-digital-marketplace">GitHub Repository</a>
 </p>
 
@@ -15,26 +15,26 @@
 
 ## Overview
 
-## 📸 Application Screenshots
+## ≡ƒô╕ Application Screenshots
 
 Explore the KLICL Digital Marketplace through the following application screenshots.
 
-### 🏠 Marketplace Homepage
+### ≡ƒÅá Marketplace Homepage
 ![Marketplace Homepage](docs/screenshots/home%20page.png)
 
-### 📦 Products Management
+### ≡ƒôª Products Management
 ![Products Page](docs/screenshots/products%20page.png)
 
-### 🛒 Shopping Cart
+### ≡ƒ¢Æ Shopping Cart
 ![Shopping Cart](docs/screenshots/cart%20page.png)
 
-### 👨‍💼 Admin Dashboard
+### ≡ƒæ¿ΓÇì≡ƒÆ╝ Admin Dashboard
 ![Admin Dashboard](docs/screenshots/admin%20dashboard.png)
 
-### 🏢 Organization Portal
+### ≡ƒÅó Organization Portal
 ![Organization Portal](docs/screenshots/organization%20portal.png)
 
-### 🤝 Suppliers Portal
+### ≡ƒñ¥ Suppliers Portal
 ![Suppliers Portal](docs/screenshots/suppliers%20portal.png)
 
 **KLICL Digital Marketplace** is a web-based commerce and procurement platform developed for Kilimanjaro International Leather Industries Co. Ltd (KLICL).
@@ -157,30 +157,30 @@ The platform uses a modern web application architecture.
 
 ```text
 klicl-digital-marketplace/
-│
-├── app/                    # Next.js application routes and pages
-│   ├── api/                # Backend API endpoints
-│   ├── admin/              # Administration interfaces
-│   ├── organizations/      # Organization portal
-│   ├── procurement/        # Procurement interfaces
-│   ├── sales/              # Sales interfaces
-│   └── ...
-│
-├── prisma/
-│   ├── schema.prisma       # Database schema
-│   └── migrations/         # Database migrations
-│
-├── src/
-│   └── lib/                # Shared application libraries
-│
-├── public/
-│   └── images/             # Static public assets
-│
-├── .env.example            # Environment variable template
-├── prisma.config.ts        # Prisma configuration
-├── next.config.ts          # Next.js configuration
-├── package.json
-└── README.md
+Γöé
+Γö£ΓöÇΓöÇ app/                    # Next.js application routes and pages
+Γöé   Γö£ΓöÇΓöÇ api/                # Backend API endpoints
+Γöé   Γö£ΓöÇΓöÇ admin/              # Administration interfaces
+Γöé   Γö£ΓöÇΓöÇ organizations/      # Organization portal
+Γöé   Γö£ΓöÇΓöÇ procurement/        # Procurement interfaces
+Γöé   Γö£ΓöÇΓöÇ sales/              # Sales interfaces
+Γöé   ΓööΓöÇΓöÇ ...
+Γöé
+Γö£ΓöÇΓöÇ prisma/
+Γöé   Γö£ΓöÇΓöÇ schema.prisma       # Database schema
+Γöé   ΓööΓöÇΓöÇ migrations/         # Database migrations
+Γöé
+Γö£ΓöÇΓöÇ src/
+Γöé   ΓööΓöÇΓöÇ lib/                # Shared application libraries
+Γöé
+Γö£ΓöÇΓöÇ public/
+Γöé   ΓööΓöÇΓöÇ images/             # Static public assets
+Γöé
+Γö£ΓöÇΓöÇ .env.example            # Environment variable template
+Γö£ΓöÇΓöÇ prisma.config.ts        # Prisma configuration
+Γö£ΓöÇΓöÇ next.config.ts          # Next.js configuration
+Γö£ΓöÇΓöÇ package.json
+ΓööΓöÇΓöÇ README.md
 ```
 
 ## Getting Started
@@ -346,3 +346,27 @@ All code changes should follow a controlled development workflow:
   
   *Ngozi Zetu, Bidhaa Zetu.*
 </p>
+
+---
+
+## Application Screenshots
+
+Explore the KLICL Digital Marketplace through the following application screenshots.
+
+### Marketplace Homepage
+![Marketplace Homepage](docs/screenshots/home%20page.png)
+
+### Products Management
+![Products Page](docs/screenshots/products%20page.png)
+
+### Shopping Cart
+![Shopping Cart](docs/screenshots/cart%20page.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin%20dashboard.png)
+
+### Organization Portal
+![Organization Portal](docs/screenshots/organization%20portal.png)
+
+### Suppliers Portal
+![Suppliers Portal](docs/screenshots/suppliers%20portal.png)
